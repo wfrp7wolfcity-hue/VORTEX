@@ -6,602 +6,753 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WOLF CITY | ROLEPLAY</title>
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Orbitron:wght@600;800;900&display=swap');
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
 
+<style>
 :root {
- --red:#d21f3c;
- --red2:#741124;
- --black:#070709;
- --panel:#111115;
- --muted:#929098;
+  --red: #a20e26;
+  --red2: #d21d3b;
+  --bg: #080809;
+  --panel: #111114;
+  --text: #f5f5f5;
+  --muted: #929298;
+  --line: #ffffff12;
 }
 
 * {
- margin:0;
- padding:0;
- box-sizing:border-box;
- scroll-behavior:smooth;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
 }
 
 body {
- background:var(--black);
- color:white;
- font-family:'Cairo',Tahoma,sans-serif;
- overflow-x:hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Cairo', sans-serif;
+  overflow-x: hidden;
 }
 
-a {text-decoration:none;color:inherit}
-
-body:before {
- content:"";
- position:fixed;
- inset:0;
- pointer-events:none;
- z-index:-1;
- background:
- radial-gradient(ellipse at 80% 15%,#74112425,transparent 35%),
- radial-gradient(ellipse at 10% 70%,#b0183020,transparent 35%);
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
-.noise {
- position:fixed;
- inset:0;
- pointer-events:none;
- z-index:20;
- opacity:.12;
- background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.15'/%3E%3C/svg%3E");
+button {
+  font: inherit;
 }
 
-/* NAVIGATION */
+.container {
+  width: min(1150px, 90%);
+  margin: auto;
+}
+
+.logo-img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 12px #b30e2b66);
+}
+
+/* HEADER */
+
+header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 78px;
+  z-index: 100;
+  background: #09090bf0;
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+}
 
 .navbar {
- height:85px;
- padding:0 7%;
- display:flex;
- align-items:center;
- justify-content:space-between;
- border-bottom:1px solid #ffffff12;
- background:#08080bea;
- backdrop-filter:blur(18px);
- position:sticky;
- top:0;
- z-index:100;
+  height: 100%;
+  width: min(1200px, 90%);
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .brand {
- display:flex;
- align-items:center;
- gap:12px;
-}
-
-.brand img {
- width:47px;
- height:47px;
- object-fit:contain;
- filter:drop-shadow(0 0 12px #d21f3c);
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .brand h2 {
- font-family:Orbitron,sans-serif;
- font-size:22px;
- letter-spacing:2px;
+  font-family: Orbitron, sans-serif;
+  font-size: 17px;
+  letter-spacing: 1px;
 }
 
-.brand h2 span {color:var(--red)}
+.brand h2 span {
+  color: var(--red2);
+}
 
 .nav-links {
- display:flex;
- gap:30px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
 }
 
 .nav-links a {
- color:#aaa;
- font-size:13px;
- transition:.3s;
+  color: #aaa;
+  font-size: 12px;
+  transition: .3s;
 }
 
-.nav-links a:hover {color:white}
-
-.nav-status {
- display:flex;
- align-items:center;
- gap:9px;
- color:#ccc;
- font-size:11px;
- letter-spacing:1px;
+.nav-links a:hover {
+  color: white;
 }
 
-.dot {
- width:7px;
- height:7px;
- border-radius:50%;
- background:#d21f3c;
- box-shadow:0 0 12px #d21f3c;
- animation:blink 1.5s infinite;
+.nav-join {
+  padding: 10px 20px;
+  background: var(--red);
+  color: white !important;
+  border-radius: 5px;
 }
 
-@keyframes blink {
- 50% {opacity:.3}
+.menu-btn {
+  display: none;
+  background: none;
+  border: 0;
+  color: white;
+  font-size: 27px;
+  cursor: pointer;
 }
 
 /* HERO */
 
 .hero {
- min-height:760px;
- position:relative;
- display:flex;
- align-items:center;
- justify-content:center;
- flex-direction:column;
- text-align:center;
- overflow:hidden;
- padding:75px 20px;
+  min-height: 760px;
+  padding: 140px 0 90px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
 }
 
-.hero-grid {
- position:absolute;
- inset:0;
- opacity:.12;
- background-image:
- linear-gradient(#ffffff14 1px,transparent 1px),
- linear-gradient(90deg,#ffffff14 1px,transparent 1px);
- background-size:65px 65px;
- mask-image:linear-gradient(to bottom,black,transparent);
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 650px;
+  height: 650px;
+  background: #9e10252b;
+  filter: blur(150px);
+  border-radius: 50%;
+  left: -150px;
+  top: 60px;
+  pointer-events: none;
 }
 
-.hero-light {
- position:absolute;
- width:550px;
- height:550px;
- background:#a50e2a;
- filter:blur(170px);
- opacity:.18;
- border-radius:50%;
+.hero-content {
+  width: 55%;
+  position: relative;
+  z-index: 2;
 }
 
-.hero-logo {
- width:255px;
- height:255px;
- object-fit:contain;
- position:relative;
- z-index:2;
- animation:logoMotion 4s ease-in-out infinite;
- filter:drop-shadow(0 0 20px #b91b37aa);
+.hero-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #d84a60;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
 }
 
-@keyframes logoMotion {
- 0%,100% {
-  transform:translateY(0) scale(1);
-  filter:drop-shadow(0 0 15px #b91b37);
- }
- 50% {
-  transform:translateY(-17px) scale(1.06);
-  filter:drop-shadow(0 0 40px #ed2145);
- }
+.hero-label::before {
+  content: "";
+  width: 25px;
+  height: 2px;
+  background: var(--red2);
 }
 
-.hero-overline {
- font-size:11px;
- letter-spacing:7px;
- color:#e74a61;
- margin-top:15px;
+.hero h1 {
+  font-family: Orbitron, sans-serif;
+  font-size: clamp(42px, 6vw, 78px);
+  line-height: 1.2;
+  font-weight: 900;
 }
 
-.hero-title {
- font-family:Orbitron,sans-serif;
- font-size:clamp(55px,10vw,110px);
- font-weight:900;
- letter-spacing:9px;
- line-height:1.2;
- margin-top:10px;
- text-shadow:0 0 35px #c21d3240;
-}
-
-.hero-title span {
- color:var(--red);
+.hero h1 span {
+  color: var(--red2);
+  display: block;
 }
 
 .hero-description {
- max-width:620px;
- color:#aaa;
- line-height:2.2;
- font-size:14px;
- margin:22px 0 28px;
+  max-width: 530px;
+  color: #a2a2a8;
+  font-size: 14px;
+  line-height: 2.4;
+  margin: 25px 0 30px;
 }
 
-.hero-buttons {
- display:flex;
- justify-content:center;
- gap:13px;
- flex-wrap:wrap;
+.hero-actions {
+  display: flex;
+  gap: 13px;
+  flex-wrap: wrap;
 }
 
-.main-btn {
- display:inline-flex;
- align-items:center;
- justify-content:center;
- gap:12px;
- padding:14px 28px;
- background:linear-gradient(120deg,#d21f3c,#690d20);
- border:1px solid #e52b49;
- border-radius:5px;
- font-size:13px;
- font-weight:700;
- transition:.3s;
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 25px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 800;
+  transition: .3s;
 }
 
-.main-btn:hover {
- transform:translateY(-5px);
- box-shadow:0 10px 30px #c21d3240;
+.btn-primary {
+  background: var(--red);
+  border: 1px solid var(--red);
 }
 
-.secondary-btn {
- background:#ffffff08;
- border:1px solid #ffffff25;
+.btn-primary:hover {
+  background: var(--red2);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px #a20e2644;
 }
 
-.discord-icon {
- width:25px;
- height:25px;
- fill:white;
- animation:discordMove 2s infinite ease-in-out;
+.btn-secondary {
+  border: 1px solid #ffffff30;
+  background: #ffffff08;
 }
 
-@keyframes discordMove {
- 0%,100% {transform:translateY(0) rotate(-5deg)}
- 50% {transform:translateY(-6px) rotate(5deg)}
+.btn-secondary:hover {
+  border-color: var(--red2);
+  transform: translateY(-4px);
 }
 
-.scroll-indicator {
- position:absolute;
- bottom:28px;
- color:#777;
- font-size:10px;
- letter-spacing:4px;
+.hero-visual {
+  width: 45%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 2;
 }
 
-.scroll-indicator:after {
- content:"";
- display:block;
- height:35px;
- width:1px;
- background:var(--red);
- margin:10px auto 0;
+.logo-circle {
+  width: min(380px, 90%);
+  aspect-ratio: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
 }
 
-/* SECTIONS */
-
-.container {
- max-width:1200px;
- margin:auto;
- padding:100px 25px;
+.logo-circle::before {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border: 1px solid #b316304d;
+  border-radius: 50%;
+  animation: rotate 18s linear infinite;
 }
 
-.section-heading {
- display:flex;
- align-items:end;
- justify-content:space-between;
- gap:20px;
- margin-bottom:40px;
+.logo-circle::after {
+  content: "";
+  position: absolute;
+  inset: 17%;
+  border: 1px dashed #b316303b;
+  border-radius: 50%;
+  animation: rotate 25s linear infinite reverse;
 }
 
-.section-heading small {
- color:var(--red);
- font-size:11px;
- letter-spacing:4px;
+.logo-circle img {
+  width: 72%;
+  height: 72%;
+  object-fit: contain;
+  position: relative;
+  z-index: 3;
+  animation: floatLogo 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 35px #a20e2677);
 }
 
-.section-heading h2 {
- font-size:34px;
- margin-top:8px;
- font-weight:900;
+@keyframes floatLogo {
+  0%, 100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-19px) rotate(3deg);
+  }
 }
 
-.section-heading p {
- color:#888;
- font-size:12px;
- line-height:2;
- max-width:320px;
+@keyframes rotate {
+  to { transform: rotate(360deg); }
 }
 
-/* INTRO */
+/* MARQUEE */
 
-.intro {
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:40px;
- align-items:center;
- border-top:1px solid #ffffff12;
- border-bottom:1px solid #ffffff12;
+.marquee {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: #0d0d10;
+  overflow: hidden;
+  padding: 17px 0;
 }
 
-.intro-number {
- font-family:Orbitron,sans-serif;
- font-size:100px;
- color:#ffffff08;
- font-weight:900;
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 25s linear infinite;
 }
 
-.intro-text h2 {
- font-size:35px;
- margin-bottom:18px;
+.marquee-track span {
+  font-family: Orbitron, sans-serif;
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: #777;
+  padding: 0 35px;
+  white-space: nowrap;
 }
 
-.intro-text h2 span {color:var(--red)}
-
-.intro-text p {
- color:#999;
- font-size:14px;
- line-height:2.4;
+.marquee-track b {
+  color: var(--red2);
 }
 
-/* FEATURE GRID */
-
-.feature-grid {
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:15px;
+@keyframes marquee {
+  to { transform: translateX(-50%); }
 }
 
-.feature {
- background:linear-gradient(145deg,#171419,#0e0e11);
- border:1px solid #ffffff12;
- padding:25px 20px;
- min-height:190px;
- transition:.35s;
- position:relative;
- overflow:hidden;
+/* SECTION */
+
+.section {
+  padding: 100px 0;
 }
 
-.feature:before {
- content:"";
- position:absolute;
- right:0;
- top:0;
- height:3px;
- width:0;
- background:var(--red);
- transition:.4s;
+.section-head {
+  margin-bottom: 45px;
 }
 
-.feature:hover:before {width:100%}
-
-.feature:hover {
- transform:translateY(-7px);
- border-color:#8c2034;
+.section-head small {
+  color: var(--red2);
+  font-family: Orbitron, sans-serif;
+  font-size: 10px;
+  letter-spacing: 3px;
 }
 
-.feature-number {
- font-family:Orbitron,sans-serif;
- font-size:24px;
- color:#c51b35;
+.section-head h2 {
+  font-size: 34px;
+  font-weight: 900;
+  margin-top: 9px;
 }
 
-.feature h3 {
- margin:20px 0 10px;
- font-size:16px;
+.section-head p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 8px;
 }
 
-.feature p {
- font-size:12px;
- color:#888;
- line-height:2;
+/* ABOUT */
+
+.about-layout {
+  display: grid;
+  grid-template-columns: .8fr 1.5fr;
+  gap: 35px;
+  align-items: stretch;
+}
+
+.about-side {
+  background: linear-gradient(145deg, #50101c, #14090d);
+  border: 1px solid #a20e2644;
+  min-height: 280px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.about-side strong {
+  font-family: Orbitron, sans-serif;
+  font-size: 42px;
+}
+
+.about-side span {
+  font-size: 12px;
+  color: #d6a5ad;
+  letter-spacing: 2px;
+}
+
+.about-text {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 35px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.about-text h3 {
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.about-text h3 span {
+  color: var(--red2);
+}
+
+.about-text p {
+  color: #aaa;
+  font-size: 13px;
+  line-height: 2.5;
+}
+
+/* FEATURES */
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+
+.feature-card {
+  min-height: 210px;
+  background: linear-gradient(145deg, #171719, #0d0d0f);
+  border: 1px solid var(--line);
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  transition: .35s;
+}
+
+.feature-card:hover {
+  transform: translateY(-7px);
+  border-color: #a20e2677;
+}
+
+.feature-card::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  height: 3px;
+  width: 0;
+  background: var(--red2);
+  transition: .4s;
+}
+
+.feature-card:hover::after {
+  width: 100%;
+}
+
+.feature-num {
+  font-family: Orbitron, sans-serif;
+  color: var(--red2);
+  font-size: 25px;
+}
+
+.feature-card h3 {
+  font-size: 17px;
+  margin: 20px 0 8px;
+}
+
+.feature-card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2.2;
 }
 
 /* DEPARTMENTS */
 
-.department {
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:35px;
- align-items:center;
- margin-bottom:55px;
- background:#111115;
- border:1px solid #ffffff12;
- overflow:hidden;
- transition:.3s;
+.department-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
 }
 
-.department:hover {
- border-color:#822035;
+.department-card {
+  background: #111114;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  transition: .35s;
 }
 
-.department:nth-child(even) .department-image {
- order:2;
+.department-card:hover {
+  transform: translateY(-6px);
+  border-color: #a20e2677;
 }
 
 .department-image {
- height:390px;
- background:#09090b;
- overflow:hidden;
+  height: 300px;
+  background: #09090b;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
 }
 
 .department-image img {
- width:100%;
- height:100%;
- object-fit:contain;
- display:block;
- transition:transform .5s;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: .5s;
 }
 
-.department:hover .department-image img {
- transform:scale(1.035);
+.department-card:hover .department-image img {
+  transform: scale(1.04);
 }
 
 .department-info {
- padding:35px;
+  padding: 25px;
 }
 
-.department-tag {
- color:#e23c56;
- font-size:10px;
- letter-spacing:4px;
+.department-info small {
+  color: var(--red2);
+  font-family: Orbitron, sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
 }
 
 .department-info h3 {
- font-family:Orbitron,sans-serif;
- font-size:27px;
- margin:17px 0;
+  font-family: Orbitron, sans-serif;
+  font-size: 19px;
+  margin: 12px 0;
 }
 
 .department-info h4 {
- font-size:20px;
- margin-bottom:15px;
+  font-size: 17px;
+  margin-bottom: 10px;
 }
 
 .department-info p {
- color:#999;
- font-size:13px;
- line-height:2.3;
-}
-
-.department-info ul {
- list-style:none;
- margin-top:20px;
-}
-
-.department-info li {
- color:#ccc;
- font-size:12px;
- padding:10px 0;
- border-bottom:1px solid #ffffff10;
-}
-
-.department-info li:before {
- content:"◆";
- color:var(--red);
- font-size:9px;
- margin-left:12px;
+  color: #999;
+  font-size: 12px;
+  line-height: 2.2;
 }
 
 /* JOIN */
 
-.join {
- text-align:center;
- padding:85px 20px;
- background:
- radial-gradient(ellipse at center,#7c10252c,transparent 70%),
- #100c10;
- border-top:1px solid #622033;
- border-bottom:1px solid #622033;
+.join-section {
+  padding: 85px 0;
+  background:
+    radial-gradient(ellipse at center, #87102444, transparent 70%),
+    #100a0d;
+  border-top: 1px solid #6d1425;
+  border-bottom: 1px solid #6d1425;
+  text-align: center;
 }
 
-.join small {
- color:#e34a62;
- letter-spacing:5px;
+.join-section small {
+  font-family: Orbitron, sans-serif;
+  color: #e04a61;
+  font-size: 10px;
+  letter-spacing: 4px;
 }
 
-.join h2 {
- font-family:Orbitron,sans-serif;
- font-size:clamp(35px,6vw,65px);
- margin:20px 0;
+.join-section h2 {
+  font-family: Orbitron, sans-serif;
+  font-size: clamp(30px, 6vw, 60px);
+  margin: 22px 0;
 }
 
-.join h2 span {color:var(--red)}
+.join-section h2 span {
+  color: var(--red2);
+}
 
-.join p {
- color:#999;
- margin-bottom:28px;
- font-size:13px;
- line-height:2;
+.join-section p {
+  color: #aaa;
+  font-size: 13px;
+  line-height: 2;
+  margin-bottom: 25px;
 }
 
 /* FOOTER */
 
 footer {
- padding:40px 7%;
- background:#070709;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:20px;
- border-top:1px solid #ffffff12;
+  background: #070708;
+  padding: 35px 0;
+  border-top: 1px solid var(--line);
 }
 
-.footer-logo {
- font-family:Orbitron,sans-serif;
- font-size:22px;
- font-weight:900;
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
 }
 
-.footer-logo span {color:var(--red)}
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-brand h3 {
+  font-family: Orbitron, sans-serif;
+  font-size: 15px;
+}
+
+.footer-brand span {
+  color: var(--red2);
+}
 
 footer p {
- font-size:11px;
- color:#777;
+  color: #777;
+  font-size: 11px;
 }
 
 /* MOBILE */
 
-@media(max-width:800px) {
- .nav-status {display:none}
- .nav-links {gap:13px}
- .nav-links a {font-size:11px}
- .hero {min-height:670px}
- .hero-logo {width:205px;height:205px}
- .intro {grid-template-columns:1fr;gap:10px}
- .intro-number {font-size:70px}
- .feature-grid {grid-template-columns:repeat(2,1fr)}
- .department {grid-template-columns:1fr;gap:0}
- .department:nth-child(even) .department-image {order:0}
- .department-image {height:270px}
- .department-info {padding:25px}
- .section-heading {align-items:start;flex-direction:column}
+@media(max-width: 850px) {
+  .menu-btn {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 78px;
+    right: 0;
+    width: 100%;
+    background: #0c0c0f;
+    border-bottom: 1px solid #a20e2655;
+    padding: 25px;
+    flex-direction: column;
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+  }
+
+  .hero {
+    flex-direction: column-reverse;
+    text-align: center;
+    padding-top: 125px;
+    gap: 25px;
+  }
+
+  .hero-content,
+  .hero-visual {
+    width: 100%;
+  }
+
+  .hero-visual {
+    max-width: 310px;
+  }
+
+  .hero-label {
+    justify-content: center;
+  }
+
+  .hero-description {
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .about-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .department-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
-@media(max-width:480px) {
- .navbar {padding:0 4%;height:75px}
- .brand img {width:36px;height:36px}
- .brand h2 {font-size:17px}
- .nav-links {gap:9px}
- .nav-links a {font-size:10px}
- .hero-title {letter-spacing:4px}
- .hero-description {font-size:12px}
- .feature-grid {grid-template-columns:1fr 1fr;gap:9px}
- .feature {padding:18px 13px;min-height:180px}
- .feature h3 {font-size:13px}
- .feature p {font-size:11px}
- .container {padding:70px 16px}
- .department-info h3 {font-size:22px}
- footer {flex-direction:column;text-align:center}
+@media(max-width: 500px) {
+  .container {
+    width: 92%;
+  }
+
+  .brand h2 {
+    font-size: 14px;
+  }
+
+  .logo-img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .hero h1 {
+    font-size: 43px;
+  }
+
+  .hero-description {
+    font-size: 12px;
+  }
+
+  .section {
+    padding: 70px 0;
+  }
+
+  .section-head h2 {
+    font-size: 27px;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-text {
+    padding: 25px;
+  }
+
+  .department-image {
+    height: 240px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+  }
 }
 
-@media(prefers-reduced-motion:reduce) {
- *,*::before,*::after {
-  animation:none !important;
-  scroll-behavior:auto !important;
-  transition:none !important;
- }
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="noise"></div>
+<!-- HEADER -->
 
-<!-- NAVIGATION -->
+<header>
+  <div class="navbar">
 
-<header class="navbar">
+    <a href="#home" class="brand">
+      <img class="logo-img"
+        src="https://www.dropbox.com/scl/fi/l1h49ht74plwkd55dctd0/file_00000000df74820aa2190ddc1a656735.png?rlkey=5fcyg3sdfybvo14yk4sqe9wqc&st=19kfyckx&dl=1"
+        alt="WOLF CITY">
+      <h2>WOLF <span>CITY</span></h2>
+    </a>
 
-<div class="brand">
-<img src="https://www.dropbox.com/scl/fi/lweuj0n47tvw6w1omy1l1/file_00000000ae448211a10d1f0b22babd5a.png?rlkey=drj5dt12e4bxxm61a3y3xqkh1&st=b43jeosz&dl=1" alt="VORTEX">
-<h2>VOR<span>TEX</span></h2>
-</div>
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="القائمة">☰</button>
 
-<nav class="nav-links">
-<a href="#home">الرئيسية</a>
-<a href="#about">عن المدينة</a>
-<a href="#features">الأنظمة</a>
-<a href="#jobs">الوظائف</a>
-</nav>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" onclick="closeMenu()">الرئيسية</a>
+      <a href="#about" onclick="closeMenu()">عن المدينة</a>
+      <a href="#features" onclick="closeMenu()">المميزات</a>
+      <a href="#departments" onclick="closeMenu()">القطاعات</a>
+      <a href="#join" class="nav-join" onclick="closeMenu()">انضم إلينا</a>
+    </nav>
 
-<div class="nav-status">
-<span class="dot"></span>
-VORTEX ROLEPLAY
-</div>
-
+  </div>
 </header>
 
 <!-- HERO -->
@@ -610,223 +761,260 @@ VORTEX ROLEPLAY
 
 <section class="hero" id="home">
 
-<div class="hero-grid"></div>
-<div class="hero-light"></div>
+  <div class="container" style="display:flex;align-items:center;gap:30px;">
 
-<img class="hero-logo"
-src="https://www.dropbox.com/scl/fi/lweuj0n47tvw6w1omy1l1/file_00000000ae448211a10d1f0b22babd5a.png?rlkey=drj5dt12e4bxxm61a3y3xqkh1&st=b43jeosz&dl=1"
-alt="VORTEX SERVER LOGO">
+    <div class="hero-content">
 
-<div class="hero-overline">WELCOME TO THE CITY</div>
+      <div class="hero-label">WELCOME TO THE CITY</div>
 
-<h1 class="hero-title">VOR<span>TEX</span></h1>
+      <h1>
+        WOLF
+        <span>CITY</span>
+      </h1>
 
-<p class="hero-description">
-مرحباً بك في عالم VORTEX ROLEPLAY.
-مدينة تجمع بين القطاعات الحكومية والوظائف
-والأحداث المتنوعة، ضمن تجربة رول بلاي متكاملة.
-</p>
+      <p class="hero-description">
+        أهلاً بك في WOLF CITY ROLEPLAY.
+        عالم جديد وتجربة رول بلاي مختلفة، اصنع شخصيتك،
+        اختر طريقك، وابدأ قصتك داخل المدينة.
+      </p>
 
-<div class="hero-buttons">
+      <div class="hero-actions">
+        <a class="btn btn-primary"
+          href="https://discord.gg/uHDU4G5SG5"
+          target="_blank" rel="noopener">
+          دخول الديسكورد
+        </a>
 
-<a class="main-btn"
-href="https://discord.gg/uHDU4G5SG5"
-target="_blank" rel="noopener">
+        <a class="btn btn-secondary" href="#about">
+          اكتشف المدينة
+        </a>
+      </div>
 
-<svg class="discord-icon" viewBox="0 0 24 24">
-<path d="M19.54 5.34A18.5 18.5 0 0 0 15.37 4a13 13 0 0 0-.53 1.1 17.1 17.1 0 0 0-5.68 0A12 12 0 0 0 8.63 4a18.4 18.4 0 0 0-4.17 1.34C1.82 9.23 1.1 13 1.46 16.7a18.6 18.6 0 0 0 5.12 2.6c.42-.57.79-1.18 1.1-1.82-.61-.23-1.2-.53-1.75-.87.15-.11.29-.22.43-.33 3.37 1.57 7.01 1.57 10.34 0 .14.11.28.22.43.33-.55.34-1.14.64-1.75.87.31.64.68 1.25 1.1 1.82a18.5 18.5 0 0 0 5.12-2.6c.43-4.29-.74-8.03-3.06-11.36ZM8.1 14.58c-1.01 0-1.84-.93-1.84-2.07 0-1.14.81-2.07 1.84-2.07 1.04 0 1.86.94 1.84 2.07 0 1.14-.81 2.07-1.84 2.07Zm7.8 0c-1.02 0-1.84-.93-1.84-2.07 0-1.14.8-2.07 1.84-2.07 1.03 0 1.85.94 1.84 2.07 0 1.14-.81 2.07-1.84 2.07Z"/>
-</svg>
+    </div>
 
-دخول إلى السيرفر
-</a>
+    <div class="hero-visual">
+      <div class="logo-circle">
+        <img
+          src="https://www.dropbox.com/scl/fi/l1h49ht74plwkd55dctd0/file_00000000df74820aa2190ddc1a656735.png?rlkey=5fcyg3sdfybvo14yk4sqe9wqc&st=19kfyckx&dl=1"
+          alt="WOLF CITY LOGO">
+      </div>
+    </div>
 
-<a class="main-btn secondary-btn" href="#jobs">
-استكشف الوظائف
-</a>
-
-</div>
-
-<div class="scroll-indicator">SCROLL TO EXPLORE</div>
+  </div>
 
 </section>
 
-<!-- ABOUT -->
+<!-- MOVING TEXT -->
 
-<section class="container intro" id="about">
-
-<div class="intro-number">01 / 04</div>
-
-<div class="intro-text">
-<h2>عالم <span>VORTEX</span></h2>
-<p>
-VORTEX ROLEPLAY هي مدينة تقدم للاعبين تجربة متنوعة
-تضم الوظائف والقطاعات الحكومية والأنظمة المختلفة.
-استكشف المدينة، وتعرف على الخدمات والمهام المتوفرة
-داخل عالم فورتكس.
-</p>
+<div class="marquee">
+  <div class="marquee-track">
+    <span>WOLF CITY <b>◆</b> ROLEPLAY <b>◆</b> LOS SANTOS <b>◆</b> YOUR STORY <b>◆</b></span>
+    <span>WOLF CITY <b>◆</b> ROLEPLAY <b>◆</b> LOS SANTOS <b>◆</b> YOUR STORY <b>◆</b></span>
+  </div>
 </div>
 
+<!-- ABOUT -->
+
+<section class="section" id="about">
+  <div class="container">
+
+    <div class="section-head">
+      <small>01 / ABOUT US</small>
+      <h2>عن المدينة</h2>
+      <p>اكتشف عالم WOLF CITY.</p>
+    </div>
+
+    <div class="about-layout">
+
+      <div class="about-side">
+        <span>THE CITY OF WOLVES</span>
+        <strong>WOLF<br>CITY</strong>
+        <span>ROLEPLAY EXPERIENCE</span>
+      </div>
+
+      <div class="about-text">
+        <h3>مرحباً بك في <span>WOLF CITY</span></h3>
+        <p>
+          WOLF CITY ROLEPLAY هي مدينة تقدم تجربة رول بلاي
+          متنوعة، تضم القطاعات الحكومية والوظائف والخدمات
+          والأنظمة المختلفة. ابدأ رحلتك وابنِ شخصيتك
+          واصنع مستقبلك داخل عالم ولف سيتي.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
 </section>
 
 <!-- FEATURES -->
 
-<section class="container" id="features">
+<section class="section" id="features">
+  <div class="container">
 
-<div class="section-heading">
-<div>
-<small>THE CITY SYSTEMS</small>
-<h2>أنظمة المدينة</h2>
-</div>
-<p>مجموعة من الأنظمة والخدمات التي تشكل تجربة VORTEX.</p>
-</div>
+    <div class="section-head">
+      <small>02 / CITY FEATURES</small>
+      <h2>مميزات المدينة</h2>
+      <p>تفاصيل وتجارب متنوعة داخل المدينة.</p>
+    </div>
 
-<div class="feature-grid">
+    <div class="features-grid">
 
-<div class="feature">
-<div class="feature-number">01</div>
-<h3>نظام الوظائف</h3>
-<p>وظائف متنوعة وفرص للعمل داخل المدينة.</p>
-</div>
+      <div class="feature-card">
+        <div class="feature-num">01</div>
+        <h3>عالم مفتوح</h3>
+        <p>استكشف المدينة وتنقل بين مناطقها واكتشف تفاصيلها.</p>
+      </div>
 
-<div class="feature">
-<div class="feature-number">02</div>
-<h3>نظام الشرطة</h3>
-<p>حماية المدينة وتنظيم الأمن والاستجابة للبلاغات.</p>
-</div>
+      <div class="feature-card">
+        <div class="feature-num">02</div>
+        <h3>القطاعات الحكومية</h3>
+        <p>تعرف على القطاعات الرسمية وابدأ مسيرتك المهنية.</p>
+      </div>
 
-<div class="feature">
-<div class="feature-number">03</div>
-<h3>نظام المسعفين</h3>
-<p>الخدمات الطبية والطوارئ وإنقاذ المصابين.</p>
-</div>
+      <div class="feature-card">
+        <div class="feature-num">03</div>
+        <h3>الوظائف</h3>
+        <p>اختر عملك وابنِ مستقبلك داخل المدينة.</p>
+      </div>
 
-<div class="feature">
-<div class="feature-number">04</div>
-<h3>التحديثات</h3>
-<p>تحسينات وتطويرات مستمرة لأنظمة المدينة.</p>
-</div>
+      <div class="feature-card">
+        <div class="feature-num">04</div>
+        <h3>الحياة المدنية</h3>
+        <p>تفاعل مع السكان واصنع علاقات وشخصية خاصة بك.</p>
+      </div>
 
-</div>
+      <div class="feature-card">
+        <div class="feature-num">05</div>
+        <h3>تجربة رول بلاي</h3>
+        <p>عش تجربة تقمص الشخصيات والتفاعل مع الآخرين.</p>
+      </div>
 
+      <div class="feature-card">
+        <div class="feature-num">06</div>
+        <h3>التحديثات</h3>
+        <p>تابع التطويرات والإضافات الجديدة للمدينة.</p>
+      </div>
+
+    </div>
+
+  </div>
 </section>
 
-<!-- JOBS -->
+<!-- DEPARTMENTS -->
 
-<section class="container" id="jobs">
+<section class="section" id="departments">
+  <div class="container">
 
-<div class="section-heading">
-<div>
-<small>CAREER & DEPARTMENTS</small>
-<h2>القطاعات الحكومية</h2>
-</div>
-<p>تعرف على أهم الوظائف والخدمات داخل المدينة.</p>
-</div>
+    <div class="section-head">
+      <small>03 / DEPARTMENTS</small>
+      <h2>القطاعات الحكومية</h2>
+      <p>تعرف على القطاعات الرسمية داخل WOLF CITY.</p>
+    </div>
 
-<!-- POLICE -->
+    <div class="department-grid">
 
-<div class="department">
+      <article class="department-card">
 
-<div class="department-image">
-<img
-src="https://www.dropbox.com/scl/fi/xxm9ptxh36bl04umkjoly/file_0000000003a8820aa89dbdf054006a0b.png?rlkey=fgkxh0khw0sc4zfsy18f6ejpe&st=v23bnpab&dl=1"
-alt="Police Department">
-</div>
+        <div class="department-image">
+          <img
+            src="https://www.dropbox.com/scl/fi/xxm9ptxh36bl04umkjoly/file_0000000003a8820aa89dbdf054006a0b.png?rlkey=fgkxh0khw0sc4zfsy18f6ejpe&st=v23bnpab&dl=1"
+            alt="Police Department">
+        </div>
 
-<div class="department-info">
+        <div class="department-info">
+          <small>GOVERNMENT / 001</small>
+          <h3>POLICE DEPARTMENT</h3>
+          <h4>قطاع الشرطة</h4>
+          <p>
+            الجهة المسؤولة عن حفظ الأمن والنظام داخل المدينة،
+            حماية المواطنين وتنظيم الحركة المرورية.
+          </p>
+        </div>
 
-<div class="department-tag">GOVERNMENT / 001</div>
+      </article>
 
-<h3>POLICE DEPARTMENT</h3>
-<h4>قطاع الشرطة</h4>
+      <article class="department-card">
 
-<p>
-قطاع الشرطة هو الجهة المسؤولة عن حفظ الأمن والنظام
-داخل المدينة، وحماية المواطنين والتعامل مع البلاغات
-والحوادث وتنظيم الحركة المرورية.
-</p>
+        <div class="department-image">
+          <img
+            src="https://www.dropbox.com/scl/fi/34g40z0bicse7jv6lzlh7/file_000000003060820a9b33dab8b269b245.png?rlkey=tlwzw9dd41n92g0b9cvco0d9g&st=3yv23o6m&dl=1"
+            alt="EMS Department">
+        </div>
 
-<ul>
-<li>حماية المدينة والمواطنين</li>
-<li>الاستجابة للبلاغات</li>
-<li>تنظيم حركة المرور</li>
-<li>متابعة المخالفات والقضايا</li>
-<li>تطبيق قوانين المدينة</li>
-</ul>
+        <div class="department-info">
+          <small>MEDICAL / 002</small>
+          <h3>EMS DEPARTMENT</h3>
+          <h4>قطاع المسعفين</h4>
+          <p>
+            الجهة الطبية المسؤولة عن الرعاية الصحية
+            والاستجابة للحالات الطارئة داخل المدينة.
+          </p>
+        </div>
 
-</div>
-</div>
+      </article>
 
-<!-- EMS -->
+    </div>
 
-<div class="department">
-
-<div class="department-image">
-<img
-src="https://www.dropbox.com/scl/fi/34g40z0bicse7jv6lzlh7/file_000000003060820a9b33dab8b269b245.png?rlkey=tlwzw9dd41n92g0b9cvco0d9g&st=3yv23o6m&dl=1"
-alt="EMS Hospital">
-</div>
-
-<div class="department-info">
-
-<div class="department-tag">MEDICAL / 002</div>
-
-<h3>EMS HOSPITAL</h3>
-<h4>قطاع المسعفين</h4>
-
-<p>
-قطاع المسعفين هو الجهة الطبية المسؤولة عن تقديم
-الرعاية الصحية والاستجابة للحالات الطارئة ومساعدة
-المصابين داخل المدينة.
-</p>
-
-<ul>
-<li>الاستجابة لنداءات الاستغاثة</li>
-<li>تقديم الإسعافات الأولية</li>
-<li>إنعاش المصابين</li>
-<li>نقل الحالات إلى المستشفى</li>
-<li>تقديم الرعاية الطبية للمواطنين</li>
-</ul>
-
-</div>
-</div>
-
+  </div>
 </section>
 
 <!-- JOIN -->
 
-<section class="join" id="join">
+<section class="join-section" id="join">
 
-<small>YOUR CITY IS WAITING</small>
+  <div class="container">
 
-<h2>JOIN <span>VORTEX</span></h2>
+    <small>YOUR STORY STARTS HERE</small>
 
-<p>
-انضم إلى مجتمع VORTEX ROLEPLAY
-وتابع أخبار السيرفر والوظائف والتحديثات.
-</p>
+    <h2>JOIN <span>WOLF CITY</span></h2>
 
-<a class="main-btn"
-href="https://discord.gg/uHDU4G5SG5"
-target="_blank" rel="noopener">
+    <p>
+      مستعد تبدأ رحلتك؟
+      انضم إلى مجتمع WOLF CITY وتابع أخبار المدينة.
+    </p>
 
-<svg class="discord-icon" viewBox="0 0 24 24">
-<path d="M19.54 5.34A18.5 18.5 0 0 0 15.37 4a13 13 0 0 0-.53 1.1 17.1 17.1 0 0 0-5.68 0A12 12 0 0 0 8.63 4a18.4 18.4 0 0 0-4.17 1.34C1.82 9.23 1.1 13 1.46 16.7a18.6 18.6 0 0 0 5.12 2.6c.42-.57.79-1.18 1.1-1.82-.61-.23-1.2-.53-1.75-.87.15-.11.29-.22.43-.33 3.37 1.57 7.01 1.57 10.34 0 .14.11.28.22.43.33-.55.34-1.14.64-1.75.87.31.64.68 1.25 1.1 1.82a18.5 18.5 0 0 0 5.12-2.6c.43-4.29-.74-8.03-3.06-11.36ZM8.1 14.58c-1.01 0-1.84-.93-1.84-2.07 0-1.14.81-2.07 1.84-2.07 1.04 0 1.86.94 1.84 2.07 0 1.14-.81 2.07-1.84 2.07Zm7.8 0c-1.02 0-1.84-.93-1.84-2.07 0-1.14.8-2.07 1.84-2.07 1.03 0 1.85.94 1.84 2.07 0 1.14-.81 2.07-1.84 2.07Z"/>
-</svg>
+    <a class="btn btn-primary"
+      href="https://discord.gg/uHDU4G5SG5"
+      target="_blank" rel="noopener">
+      JOIN DISCORD
+    </a>
 
-JOIN DISCORD
-</a>
+  </div>
 
 </section>
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
+  <div class="container footer-content">
 
-<div class="footer-logo">VOR<span>TEX</span></div>
+    <div class="footer-brand">
+      <img class="logo-img"
+        src="https://www.dropbox.com/scl/fi/l1h49ht74plwkd55dctd0/file_00000000df74820aa2190ddc1a656735.png?rlkey=5fcyg3sdfybvo14yk4sqe9wqc&st=19kfyckx&dl=1"
+        alt="WOLF CITY">
+      <h3>WOLF <span>CITY</span></h3>
+    </div>
 
-<p>© 2026 VORTEX ROLEPLAY. ALL RIGHTS RESERVED.</p>
+    <p>© <span id="year"></span> WOLF CITY ROLEPLAY - جميع الحقوق محفوظة</p>
 
+  </div>
 </footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("active");
+}
+
+function closeMenu() {
+  document.getElementById("navLinks").classList.remove("active");
+}
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
 
 </body>
 </html>
